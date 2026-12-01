@@ -134,8 +134,12 @@ class TestParamFunctions(unittest.TestCase):
         # Pick optimal parameters given constraints
         logN, r, p = pickparams(maxmem=1024 * 1024 * 100, maxtime=1.0)
 
-        # Parameters should be valid (maxtime is not accurate here, just for testing)
-        result = checkparams(logN, r, p, maxmem=1024 * 1024 * 100, maxtime=2.0)
+        # Parameters should be valid. Each call measures CPU speed on its
+        # own and the estimate is noisy, so only compare against the memory
+        # limit here; the time limit is covered by the other tests.
+        result = checkparams(
+            logN, r, p, maxmem=1024 * 1024 * 100, maxtime=float("inf")
+        )
         self.assertEqual(result, 0)
 
 
