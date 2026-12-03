@@ -61,6 +61,12 @@ For Fedora and RHEL-derivatives, please ensure that the following packages are i
 
     $ sudo yum install gcc openssl-devel python-devel
 
+For openSUSE, please ensure that the following packages are installed:
+
+.. code:: bash
+
+    $ sudo zypper install gcc libopenssl-devel python3-devel
+
 For OSX, please do the following::
 
     $ brew install openssl
